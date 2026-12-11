@@ -1,16 +1,49 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "vanutils",
-  "main": "@astrojs/cloudflare/entrypoints/server",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-11-25",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
   "send_email": [
     {
       "name": "EMAIL"
     }
-  ]
+  ],
+  "worker_loaders": [{ "binding": "OS_LOADER" }],
+  "d1_databases": [{ "binding": "OS_DB", "database_name": "crm-vanheartbeat-com-db" }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "OS_PLUGINS", "class_name": "PluginSupervisor" },
+      { "name": "OS_APPROVAL_QUEUE", "class_name": "ApprovalQueue" }
+    ]
+  },
+  "exports": {
+    "PluginSupervisor": { "type": "durable-object", "storage": "sqlite" },
+    "ApprovalQueue": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "workflows": [
+    { "name": "crm-vanheartbeat-com-approval-ticket", "binding": "OS_TICKETS", "class_name": "TicketWorkflow" },
+    { "name": "crm-vanheartbeat-com-plugin-workflow", "binding": "OS_PLUGIN_WORKFLOWS", "class_name": "PluginWorkflow" },
+    { "name": "crm-vanheartbeat-com-event-delivery", "binding": "OS_EVENT_DELIVERY", "class_name": "EventWorkflow" }
+  ],
+  "ratelimits": [
+    {
+      "name": "OS_FORM_CLIENT_GATE",
+      "namespace_id": "935410",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      "name": "OS_FORM_GATE",
+      "namespace_id": "935411",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": { "OS_APP_HOST": "crm.vanheartbeat.com", "OS_PUBLIC_ORIGIN": "https://vanheartbeat.com" },
+  "routes": [{ "pattern": "crm.vanheartbeat.com", "custom_domain": true }]
 }

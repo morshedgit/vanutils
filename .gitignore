@@ -23,3 +23,5 @@ Thumbs.db
 
 # wrangler local state
 .wrangler/
+opensignoff.local.json
+.dev.vars*

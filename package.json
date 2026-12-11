@@ -51,7 +51,8 @@
     "@types/node": "^26.2.0",
     "astro": "^7.5.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "opensignoff": "file:./opensignoff"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
