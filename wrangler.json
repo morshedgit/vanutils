@@ -45,5 +45,8 @@
   ],
   "triggers": { "crons": ["* * * * *"] },
   "vars": { "OS_APP_HOST": "crm.vanheartbeat.com", "OS_PUBLIC_ORIGIN": "https://vanheartbeat.com" },
-  "routes": [{ "pattern": "crm.vanheartbeat.com", "custom_domain": true }]
+  "routes": [
+    { "pattern": "vanheartbeat.com", "custom_domain": true },
+    { "pattern": "crm.vanheartbeat.com", "custom_domain": true }
+  ]
 }
