@@ -27,7 +27,7 @@
     "weather:sync": "node scripts/sync-live-weather.js",
     "sports-teams:sync": "node scripts/sync-live-sports-teams.js",
     "sales:sync": "node scripts/sync-live-sales.js",
-    "deploy": "wrangler deploy"
+    "deploy": "astro build && wrangler deploy"
   },
   "repository": {
     "type": "git",

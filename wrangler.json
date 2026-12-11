@@ -12,8 +12,5 @@
     {
       "name": "EMAIL"
     }
-  ],
-  "build": {
-    "command": "npm run build"
-  }
+  ]
 }
