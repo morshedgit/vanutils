@@ -14,13 +14,13 @@ interface Props {
 const { imminentGame, gamesTodayCount } = Astro.props;
 ---
 
-<div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-sky-900 via-indigo-900 to-slate-900 text-white p-4 sm:p-5 border border-sky-700/40 shadow-sm">
+<div class="relative overflow-hidden rounded-2xl bg-linear-to-r from-sky-900 via-indigo-900 to-slate-900 text-white p-4 sm:p-5 border border-sky-700/40 shadow-xs">
   <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
     <div class="flex items-center gap-3">
       <span class="text-2xl sm:text-3xl animate-bounce">⚡</span>
       <div class="space-y-0.5">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-sky-500 text-white">
+          <span class="px-2 py-0.5 rounded-sm text-[10px] font-black uppercase tracking-wider bg-sky-500 text-white">
             {gamesTodayCount > 0 ? `${gamesTodayCount} Game${gamesTodayCount > 1 ? 's' : ''} Today` : 'Next Matchup'}
           </span>
           <span class="text-xs text-sky-200 font-medium">Metro Vancouver Game Day Radar</span>

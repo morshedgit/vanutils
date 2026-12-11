@@ -129,7 +129,7 @@ const relatedItems: RelatedItem[] = [
     <IncidentsBanner incidents={crossing.activeIncidents} />
 
     <!-- Hero Crossing Summary -->
-    <section class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 border border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <section class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 border border-slate-800 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2">
           <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">
@@ -172,7 +172,7 @@ const relatedItems: RelatedItem[] = [
             {p.delayMinutes > 0 ? `+${p.delayMinutes}m delay vs normal (${p.normalTimeMinutes}m)` : `Flowing normally (${p.normalTimeMinutes}m)`}
           </div>
         </div>
-        <div class="text-xs font-bold pt-2 border-t border-current/20 flex items-center justify-between">
+        <div class="text-xs font-bold pt-2 border-t flex items-center justify-between">
           <span>Average Velocity:</span>
           <span>{p.averageSpeedKmh} km/h</span>
         </div>
@@ -190,7 +190,7 @@ const relatedItems: RelatedItem[] = [
             {r.delayMinutes > 0 ? `+${r.delayMinutes}m delay vs normal (${r.normalTimeMinutes}m)` : `Flowing normally (${r.normalTimeMinutes}m)`}
           </div>
         </div>
-        <div class="text-xs font-bold pt-2 border-t border-current/20 flex items-center justify-between">
+        <div class="text-xs font-bold pt-2 border-t flex items-center justify-between">
           <span>Average Velocity:</span>
           <span>{r.averageSpeedKmh} km/h</span>
         </div>

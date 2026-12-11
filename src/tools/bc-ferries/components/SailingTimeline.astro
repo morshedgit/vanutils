@@ -23,7 +23,7 @@ const displaySailings = sailings.slice(0, maxDisplay);
           {sailing.vesselName}
         </span>
         {sailing.delayMinutes > 0 && (
-          <span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
+          <span class="px-1.5 py-0.2 rounded-sm bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
             +{sailing.delayMinutes}m
           </span>
         )}

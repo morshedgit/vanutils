@@ -115,7 +115,7 @@ const relatedItems: RelatedItem[] = [
       <div class="flex items-center gap-2">
         <a
           href="/swim"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-xs"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"
         >
           <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -132,7 +132,7 @@ const relatedItems: RelatedItem[] = [
     {beach && meta && (
     <>
     <!-- Safety Status Hero Banner -->
-    <section class={`rounded-3xl border p-4 sm:p-6 lg:p-8 shadow-sm ${meta.bannerBg} ${meta.cardBorder}`}>
+    <section class={`rounded-3xl border p-4 sm:p-6 lg:p-8 shadow-xs ${meta.bannerBg} ${meta.cardBorder}`}>
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-2.5">
           <div class="flex flex-wrap items-center gap-2.5">
@@ -156,11 +156,11 @@ const relatedItems: RelatedItem[] = [
         </div>
 
         <!-- Latest Numbers Card -->
-        <div class="bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shrink-0 min-w-[240px] shadow-sm space-y-3">
+        <div class="bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shrink-0 min-w-[240px] shadow-xs space-y-3">
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
             <span>Latest Laboratory Test</span>
             {beach.isLive === false && (
-              <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[9px] normal-case font-semibold" title="No matching live GIS feature this request — showing last known reading">
+              <span class="px-1.5 py-0.5 rounded-sm bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[9px] normal-case font-semibold" title="No matching live GIS feature this request — showing last known reading">
                 Last known
               </span>
             )}
@@ -189,7 +189,7 @@ const relatedItems: RelatedItem[] = [
     <!-- Latest Reading Disclosure & Amenities Grid -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <!-- Data Source Disclosure Card -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
+      <div class="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs space-y-4">
         <div>
           <h2 class="text-base font-bold text-slate-900 dark:text-white">Latest Verified Reading</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400">Metro Vancouver's public beach monitoring feed publishes each site's current result only — no per-sample historical series is available upstream, so no trend chart is shown here.</p>
@@ -219,7 +219,7 @@ const relatedItems: RelatedItem[] = [
       </div>
 
       <!-- Beach Amenities & Info Card -->
-      <div class="lg:col-span-2 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-6">
+      <div class="lg:col-span-2 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between space-y-6">
         <div>
           <h2 class="text-base font-bold text-slate-900 dark:text-white mb-1">Beach Amenities & Details</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">{beach.description}</p>
@@ -293,7 +293,7 @@ const relatedItems: RelatedItem[] = [
     </section>
 
     <!-- Getting There: Transit & Parking Guidance -->
-    <section class="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+    <section class="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
       <div class="flex items-center gap-2 mb-4">
         <span class="text-xl">📍</span>
         <div>

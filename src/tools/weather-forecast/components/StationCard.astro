@@ -17,7 +17,7 @@ const { station } = Astro.props;
   data-lat={station.latitude}
   data-lng={station.longitude}
   data-name={station.name.toLowerCase()}
-  class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 p-5 shadow-sm hover:shadow-md hover:border-sky-500/50 dark:hover:border-sky-500/50 transition-all duration-200"
+  class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 p-5 shadow-xs hover:shadow-md hover:border-sky-500/50 dark:hover:border-sky-500/50 transition-all duration-200"
 >
   <div class="space-y-4">
     <!-- Header: Title, Region, Weather Badge -->
@@ -44,7 +44,7 @@ const { station } = Astro.props;
           {station.officialStationCode && (
             <>
               <span>•</span>
-              <span class="font-mono text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded">ECCC {station.officialStationCode}</span>
+              <span class="font-mono text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded-sm">ECCC {station.officialStationCode}</span>
             </>
           )}
         </div>

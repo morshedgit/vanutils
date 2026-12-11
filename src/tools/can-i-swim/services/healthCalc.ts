@@ -82,7 +82,7 @@ export function getStatusMeta(status: WaterQualityStatus): StatusMeta {
         headline: 'Water Quality is Clean & Safe',
         summary: 'Bacterial levels are well below federal health guidelines.',
         recommendation: 'Ideal conditions for swimming, paddleboarding, and water recreation.',
-        bannerBg: 'bg-gradient-to-r from-emerald-900/30 via-emerald-800/15 to-transparent border-emerald-500/30',
+        bannerBg: 'bg-linear-to-r from-emerald-900/30 via-emerald-800/15 to-transparent border-emerald-500/30',
       };
     case 'caution':
       return {
@@ -97,7 +97,7 @@ export function getStatusMeta(status: WaterQualityStatus): StatusMeta {
         headline: 'Elevated Bacterial Count (Resampling)',
         summary: 'Single sample between 235 and 400 E. coli / 100 mL. Beach Action Value triggered.',
         recommendation: 'Higher risk for infants, elderly, and those with open wounds or sensitive skin.',
-        bannerBg: 'bg-gradient-to-r from-amber-900/30 via-amber-800/15 to-transparent border-amber-500/30',
+        bannerBg: 'bg-linear-to-r from-amber-900/30 via-amber-800/15 to-transparent border-amber-500/30',
       };
     case 'advisory':
       return {
@@ -112,7 +112,7 @@ export function getStatusMeta(status: WaterQualityStatus): StatusMeta {
         headline: 'Active Water Quality Advisory',
         summary: 'Geometric mean > 200 or single sample > 400 E. coli / 100 mL.',
         recommendation: 'Swimming and in-water recreation are not recommended due to increased illness risk.',
-        bannerBg: 'bg-gradient-to-r from-rose-900/30 via-rose-800/15 to-transparent border-rose-500/30',
+        bannerBg: 'bg-linear-to-r from-rose-900/30 via-rose-800/15 to-transparent border-rose-500/30',
       };
     case 'unmonitored':
     default:
@@ -128,7 +128,7 @@ export function getStatusMeta(status: WaterQualityStatus): StatusMeta {
         headline: 'Off-Season / Not Monitored',
         summary: 'Sampling occurs weekly from May through September. No recent test available.',
         recommendation: 'Swim at your own discretion. Avoid swimming within 48 hours after heavy rainfall.',
-        bannerBg: 'bg-gradient-to-r from-slate-800/30 via-slate-700/15 to-transparent border-slate-600/30',
+        bannerBg: 'bg-linear-to-r from-slate-800/30 via-slate-700/15 to-transparent border-slate-600/30',
       };
   }
 }

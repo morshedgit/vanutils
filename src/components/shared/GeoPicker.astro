@@ -9,7 +9,7 @@ import { VANCOUVER_LOCATION_PRESETS } from '../../config/tools';
     type="button"
     aria-haspopup="dialog"
     aria-expanded="false"
-    class="inline-flex items-center gap-1 xs:gap-1.5 px-2.5 xs:px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-500"
+    class="inline-flex items-center gap-1 xs:gap-1.5 px-2.5 xs:px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700 transition-colors focus:outline-hidden focus:ring-2 focus:ring-sky-500"
   >
     <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
       <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -24,7 +24,7 @@ import { VANCOUVER_LOCATION_PRESETS } from '../../config/tools';
   <!-- Modal / Popover Backdrop & Dialog -->
   <div
     id="geo-picker-modal"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200"
     role="dialog"
     aria-modal="true"
     aria-labelledby="geo-modal-title"

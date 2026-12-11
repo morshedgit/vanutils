@@ -116,7 +116,7 @@ const relatedItems: RelatedItem[] = [
     <!-- Facility Hero Header -->
     {facility && (
     <>
-    <section class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 border border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <section class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 border border-slate-800 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2">
           <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">
@@ -143,7 +143,7 @@ const relatedItems: RelatedItem[] = [
 
     <!-- Triage & Capacity Detail Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         <span class="text-xs text-slate-500 dark:text-slate-400 block mb-1">Estimated Wait to Doctor</span>
         <div class="text-2xl font-black text-slate-900 dark:text-white">
           {formatWaitTime(waitMins)}
@@ -151,7 +151,7 @@ const relatedItems: RelatedItem[] = [
         <span class="text-[11px] text-slate-400">Triage registration to physician</span>
       </div>
 
-      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         <span class="text-xs text-slate-500 dark:text-slate-400 block mb-1">Patients in Department</span>
         <div class="text-2xl font-black text-slate-900 dark:text-white">
           {facility.triageData?.patientCountWaiting !== undefined ? `${facility.triageData.patientCountWaiting} waiting` : 'Active'}
@@ -161,7 +161,7 @@ const relatedItems: RelatedItem[] = [
         </span>
       </div>
 
-      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         <span class="text-xs text-slate-500 dark:text-slate-400 block mb-1">Operating Hours</span>
         <div class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
           {facility.hours.isOpen24_7 ? 'Open 24/7' : `${facility.hours.openTime} – ${facility.hours.closeTime}`}
@@ -173,7 +173,7 @@ const relatedItems: RelatedItem[] = [
     </div>
 
     <!-- On-Site Diagnostics & Clinical Services -->
-    <section class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+    <section class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
       <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
         <span>🩺</span>
         <span>Diagnostic & Clinical Capabilities</span>
@@ -190,7 +190,7 @@ const relatedItems: RelatedItem[] = [
 
     <!-- Location, Transit & Parking Instructions -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2 text-xs">
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
         <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
           <span>🚇</span>
           <span>Transit & Access</span>
@@ -200,7 +200,7 @@ const relatedItems: RelatedItem[] = [
         </p>
       </div>
 
-      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2 text-xs">
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
         <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
           <span>🅿️</span>
           <span>Parking Details</span>
@@ -222,7 +222,7 @@ const relatedItems: RelatedItem[] = [
         href={`https://maps.google.com/?q=${facilityMeta.latitude},${facilityMeta.longitude}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors"
+        class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors"
       >
         <span>📍 Open Google Maps Navigation</span>
       </a>

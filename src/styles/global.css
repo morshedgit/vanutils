@@ -1,1 +1,98 @@
-@import "tailwindcss";
+@import 'tailwindcss' source('..');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-xs: 380px;
+
+  --color-brand-50: #f0fdf4;
+  --color-brand-100: #dcfce7;
+  --color-brand-200: #bbf7d0;
+  --color-brand-300: #86efac;
+  --color-brand-400: #4ade80;
+  --color-brand-500: #22c55e;
+  --color-brand-600: #16a34a;
+  --color-brand-700: #15803d;
+  --color-brand-800: #166534;
+  --color-brand-900: #14532d;
+  --color-brand-950: #052e16;
+
+  --color-ocean-50: #f0f9ff;
+  --color-ocean-100: #e0f2fe;
+  --color-ocean-200: #bae6fd;
+  --color-ocean-300: #7dd3fc;
+  --color-ocean-400: #38bdf8;
+  --color-ocean-500: #0ea5e9;
+  --color-ocean-600: #0284c7;
+  --color-ocean-700: #0369a1;
+  --color-ocean-800: #075985;
+  --color-ocean-900: #0c4a6e;
+  --color-ocean-950: #082f49;
+
+  --color-safe: #10b981;
+  --color-safe-light: #ecfdf5;
+  --color-safe-dark: #064e3b;
+  --color-safe-border: #a7f3d0;
+  --color-safe-text: #047857;
+
+  --color-caution: #f59e0b;
+  --color-caution-light: #fffbeb;
+  --color-caution-dark: #78350f;
+  --color-caution-border: #fde68a;
+  --color-caution-text: #b45309;
+
+  --color-advisory: #ef4444;
+  --color-advisory-light: #fef2f2;
+  --color-advisory-dark: #7f1d1d;
+  --color-advisory-border: #fecaca;
+  --color-advisory-text: #b91c1c;
+
+  --color-unmonitored: #64748b;
+  --color-unmonitored-light: #f8fafc;
+  --color-unmonitored-dark: #1e293b;
+  --color-unmonitored-border: #cbd5e1;
+  --color-unmonitored-text: #475569;
+
+  --font-sans:
+    Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  --font-mono:
+    JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+
+  --animate-pulse-subtle: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/*
+  Tailwind CSS v4 preflight changed two more v3 defaults; keep the v3 look:
+  buttons use a pointer cursor, and placeholders use gray-400.
+*/
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}

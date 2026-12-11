@@ -117,7 +117,7 @@ const relatedItems: RelatedItem[] = [
 
       <a
         href="/sports-teams"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-xs"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"
       >
         <span>← All Teams</span>
       </a>
@@ -130,13 +130,13 @@ const relatedItems: RelatedItem[] = [
     <!-- Team Hero Card -->
     {team && (
     <>
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-sky-50/40 to-slate-50 dark:from-slate-900 dark:via-sky-950/20 dark:to-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 lg:p-8 shadow-xs">
+    <div class="relative overflow-hidden rounded-3xl bg-linear-to-br from-white via-sky-50/40 to-slate-50 dark:from-slate-900 dark:via-sky-950/20 dark:to-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 lg:p-8">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
         <div class="flex items-start gap-4">
           <span class="text-5xl sm:text-6xl drop-shadow-md shrink-0">{team.emoji}</span>
           <div class="space-y-1.5">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+              <span class="px-2.5 py-0.5 rounded-sm text-[10px] font-black uppercase tracking-wider bg-slate-900 text-white dark:bg-white dark:text-slate-900">
                 {team.league}
               </span>
               <span class="text-xs text-slate-500 font-bold">{team.seasonYear} Season</span>
@@ -147,7 +147,7 @@ const relatedItems: RelatedItem[] = [
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
               <span>{team.standings.divisionOrConf} • <span class="font-bold text-slate-900 dark:text-white">{team.standings.record}</span> ({team.standings.points} pts)</span>
               {!team.standingsLive && (
-                <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] font-semibold uppercase tracking-wide" title="Live league feed unavailable this request — showing last known standings">
+                <span class="px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] font-semibold uppercase tracking-wide" title="Live league feed unavailable this request — showing last known standings">
                   Not live
                 </span>
               )}
@@ -171,7 +171,7 @@ const relatedItems: RelatedItem[] = [
 
     <!-- Next Game Marquee Card -->
     {team.nextGame ? (
-      <div class="p-6 rounded-2xl bg-gradient-to-r from-sky-900 via-indigo-950 to-slate-900 text-white border border-sky-700/40 shadow-sm space-y-4">
+      <div class="p-6 rounded-2xl bg-linear-to-r from-sky-900 via-indigo-950 to-slate-900 text-white border border-sky-700/40 shadow-xs space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-xl">⚡</span>
@@ -179,10 +179,10 @@ const relatedItems: RelatedItem[] = [
               Next Scheduled Matchup
             </h2>
             {team.nextGame.rivalryMatchup && (
-              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">RIVALRY</span>
+              <span class="px-2 py-0.5 rounded-sm bg-amber-500/20 text-amber-300 text-[10px] font-bold">RIVALRY</span>
             )}
           </div>
-          <span class="text-xs font-mono bg-sky-500/20 px-2.5 py-1 rounded text-sky-300">
+          <span class="text-xs font-mono bg-sky-500/20 px-2.5 py-1 rounded-sm text-sky-300">
             {new Date(team.nextGame.date).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Vancouver' })} • {team.nextGame.startTimePST}
           </span>
         </div>
@@ -230,7 +230,7 @@ const relatedItems: RelatedItem[] = [
     <!-- 2-Column: Upcoming Fixtures & Team Leaders -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Upcoming Schedule -->
-      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
         <h3 class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
           <span>📅</span>
           <span>Upcoming Fixtures</span>
@@ -272,7 +272,7 @@ const relatedItems: RelatedItem[] = [
       </div>
 
       <!-- Team Stat Leaders -->
-      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
         <h3 class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
           <span>⭐</span>
           <span>Team Leaders &amp; Key Stats</span>
@@ -313,7 +313,7 @@ const relatedItems: RelatedItem[] = [
         {otherTeams.map((other) => (
           <a
             href={`/sports-teams/${other.id}`}
-            class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 text-center transition-all shadow-xs group"
+            class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 text-center transition-all group"
           >
             <span class="text-2xl block mb-1">{other.emoji}</span>
             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-sky-500 transition-colors truncate">

@@ -2,7 +2,7 @@
 // Clean, minimal FilterBar component
 ---
 
-<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-xs space-y-3.5">
+<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-3.5">
   <!-- Search & Sort Row -->
   <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
     <!-- Search Bar -->
@@ -17,7 +17,7 @@
         id="beach-search-input"
         aria-label="Search by beach or park name"
         placeholder="Search by beach or park name..."
-        class="w-full pl-10 pr-9 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all"
+        class="w-full pl-10 pr-9 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-sky-500 transition-all"
       />
       <button
         id="beach-search-clear"
@@ -36,7 +36,7 @@
       <select
         id="beach-sort-select"
         aria-label="Sort beaches"
-        class="w-full sm:w-auto px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500"
+        class="w-full sm:w-auto px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-sky-500"
       >
         <option value="distance" selected>📍 Nearest to Me</option>
         <option value="cleanest">✨ Cleanest Water</option>

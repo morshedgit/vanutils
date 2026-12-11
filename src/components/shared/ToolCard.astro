@@ -244,34 +244,34 @@ const nextMajorSale = allSalesEvents.find((s) => s.status !== 'concluded') || al
         <div class="h-12 relative flex items-end justify-between gap-2 pt-2 px-1">
           <!-- Horizontal Freezing Level Guideline -->
           <div class="absolute left-0 right-0 top-3 border-t border-dashed border-sky-400/80 dark:border-sky-400/60 z-10 flex justify-end">
-            <span class="text-[10px] font-extrabold text-sky-600 dark:text-sky-400 bg-white/80 dark:bg-slate-900/80 px-1 -mt-2 rounded">FZ Line</span>
+            <span class="text-[10px] font-extrabold text-sky-600 dark:text-sky-400 bg-white/80 dark:bg-slate-900/80 px-1 -mt-2 rounded-sm">FZ Line</span>
           </div>
 
           <!-- Cypress (1,440m) -->
           <div class="flex-1 flex flex-col items-center gap-0.5 h-full justify-end">
             <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">1.4k</span>
-            <div class="w-full bg-gradient-to-t from-sky-600 to-sky-400 rounded-t h-[60%]"></div>
+            <div class="w-full bg-linear-to-t from-sky-600 to-sky-400 rounded-t h-[60%]"></div>
             <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Cypress</span>
           </div>
 
           <!-- Grouse (1,250m) -->
           <div class="flex-1 flex flex-col items-center gap-0.5 h-full justify-end">
             <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">1.2k</span>
-            <div class="w-full bg-gradient-to-t from-sky-600 to-sky-400 rounded-t h-[52%]"></div>
+            <div class="w-full bg-linear-to-t from-sky-600 to-sky-400 rounded-t h-[52%]"></div>
             <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Grouse</span>
           </div>
 
           <!-- Seymour (1,449m) -->
           <div class="flex-1 flex flex-col items-center gap-0.5 h-full justify-end">
             <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">1.4k</span>
-            <div class="w-full bg-gradient-to-t from-sky-600 to-sky-400 rounded-t h-[62%]"></div>
+            <div class="w-full bg-linear-to-t from-sky-600 to-sky-400 rounded-t h-[62%]"></div>
             <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Seymour</span>
           </div>
 
           <!-- Whistler (2,284m) -->
           <div class="flex-1 flex flex-col items-center gap-0.5 h-full justify-end">
             <span class="text-[10px] font-bold text-sky-600 dark:text-sky-400 font-extrabold">2.3k</span>
-            <div class="w-full bg-gradient-to-t from-indigo-600 to-sky-400 rounded-t h-[95%]"></div>
+            <div class="w-full bg-linear-to-t from-indigo-600 to-sky-400 rounded-t h-[95%]"></div>
             <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Whistler</span>
           </div>
         </div>
@@ -359,11 +359,11 @@ const nextMajorSale = allSalesEvents.find((s) => s.status !== 'concluded') || al
 
         <!-- 3-Lane Dynamic Direction Visualizer -->
         <div class="grid grid-cols-3 gap-1 p-1 bg-slate-900 text-white rounded-lg text-center font-mono text-[10px] font-bold">
-          <div class="bg-emerald-600/80 py-1 rounded">▲ North</div>
-          <div class={`${(lionsGate?.counterflow?.activeConfiguration || '').includes('2 Lanes Northbound') ? 'bg-emerald-600/80' : 'bg-rose-600/80'} py-1 rounded`}>
+          <div class="bg-emerald-600/80 py-1 rounded-sm">▲ North</div>
+          <div class={`${(lionsGate?.counterflow?.activeConfiguration || '').includes('2 Lanes Northbound') ? 'bg-emerald-600/80' : 'bg-rose-600/80'} py-1 rounded-sm`}>
             {(lionsGate?.counterflow?.activeConfiguration || '').includes('2 Lanes Northbound') ? '▲ North' : '▼ South'}
           </div>
-          <div class="bg-rose-600/80 py-1 rounded">▼ South</div>
+          <div class="bg-rose-600/80 py-1 rounded-sm">▼ South</div>
         </div>
 
         <div class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-medium">
@@ -402,9 +402,9 @@ const nextMajorSale = allSalesEvents.find((s) => s.status !== 'concluded') || al
 
         <!-- Rainbow AQHI Gauge Bar -->
         <div class="space-y-0.5">
-          <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-600 rounded-full relative">
+          <div class="h-1.5 w-full bg-linear-to-r from-emerald-500 via-amber-500 to-rose-600 rounded-full relative">
             <!-- Indicator Needle -->
-            <div class="absolute -top-0.5 w-2.5 h-2.5 bg-white border-2 border-emerald-600 rounded-full shadow-xs" style={`left: ${Math.min(92, Math.max(5, (avgAqhi / 10) * 100))}%`}></div>
+            <div class="absolute -top-0.5 w-2.5 h-2.5 bg-white border-2 border-emerald-600 rounded-full" style={`left: ${Math.min(92, Math.max(5, (avgAqhi / 10) * 100))}%`}></div>
           </div>
           <div class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-bold">
             <span>Low (1-3)</span>
@@ -465,7 +465,7 @@ const nextMajorSale = allSalesEvents.find((s) => s.status !== 'concluded') || al
             <div class="bg-emerald-500 w-[30%]" title="Balanced Market (12-20%)"></div>
             <div class="bg-rose-500 w-[40%]" title="Sellers' Market (>20%)"></div>
             <!-- Current Needle Indicator -->
-            <div class="absolute -top-0.5 w-3 h-3 bg-white border-2 border-slate-900 rounded-full shadow-xs" style={`left: ${Math.min(92, Math.max(5, (sarPercent / 40) * 100))}%`}></div>
+            <div class="absolute -top-0.5 w-3 h-3 bg-white border-2 border-slate-900 rounded-full" style={`left: ${Math.min(92, Math.max(5, (sarPercent / 40) * 100))}%`}></div>
           </div>
           <div class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-medium">
             <span>Buyers &lt;12%</span>
@@ -534,14 +534,14 @@ const nextMajorSale = allSalesEvents.find((s) => s.status !== 'concluded') || al
         {sportsTeamsData.gameDaySummary.imminentGame ? (
           <div class="p-2 rounded-lg bg-sky-500/10 border border-sky-500/20 text-[11px] font-bold text-sky-900 dark:text-sky-200 flex items-center justify-between">
             <span class="truncate">⚡ {sportsTeamsData.gameDaySummary.imminentGame.teamName.replace('Vancouver ', '')} vs {sportsTeamsData.gameDaySummary.imminentGame.opponentName}</span>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-700 dark:text-sky-300 shrink-0 ml-1">
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-sky-500/20 text-sky-700 dark:text-sky-300 shrink-0 ml-1">
               {sportsTeamsData.gameDaySummary.imminentGame.startTimePST}
             </span>
           </div>
         ) : (
           <div class="p-2 rounded-lg bg-sky-500/10 border border-sky-500/20 text-[11px] font-bold text-sky-900 dark:text-sky-200 flex items-center justify-between">
             <span class="truncate">🏒 {allSportsTeams[0]?.name || 'Vancouver Canucks'}</span>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-700 dark:text-sky-300 shrink-0 ml-1">
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-sky-500/20 text-sky-700 dark:text-sky-300 shrink-0 ml-1">
               {allSportsTeams[0]?.standings?.record || 'Active'}
             </span>
           </div>
@@ -568,7 +568,7 @@ const nextMajorSale = allSalesEvents.find((s) => s.status !== 'concluded') || al
         {nextMajorSale && (
           <div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-[11px] font-bold text-rose-950 dark:text-rose-200 flex items-center justify-between">
             <span class="truncate">🔥 {nextMajorSale.name}</span>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-700 dark:text-rose-300 shrink-0 ml-1">
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-rose-500/20 text-rose-700 dark:text-rose-300 shrink-0 ml-1">
               {nextMajorSale.startDate.slice(5)} to {nextMajorSale.endDate.slice(5)}
             </span>
           </div>
@@ -848,7 +848,7 @@ const nextMajorSale = allSalesEvents.find((s) => s.status !== 'concluded') || al
               <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">({s.startDate.slice(5)})</span>
             </a>
             <div class="shrink-0 flex items-center gap-1.5 text-[11px]">
-              <span class="font-extrabold text-rose-600 dark:text-rose-400 text-[10px] bg-rose-500/10 px-1.5 py-0.5 rounded border border-rose-500/20">
+              <span class="font-extrabold text-rose-600 dark:text-rose-400 text-[10px] bg-rose-500/10 px-1.5 py-0.5 rounded-sm border border-rose-500/20">
                 {s.discountRange}
               </span>
             </div>

@@ -20,7 +20,7 @@ const { webcams, crossingName } = Astro.props;
 
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
     {webcams.map((cam) => (
-      <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col justify-between shadow-xs">
+      <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col justify-between">
         <div class="relative aspect-video bg-slate-950 flex items-center justify-center">
           <img
             src={cam.imageUrl}
@@ -30,7 +30,7 @@ const { webcams, crossingName } = Astro.props;
             class="w-full h-full object-cover"
             loading="lazy"
           />
-          <div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] font-bold text-emerald-400 backdrop-blur-xs flex items-center gap-1">
+          <div class="absolute top-2 right-2 px-2 py-0.5 rounded-sm bg-black/70 text-[10px] font-bold text-emerald-400 backdrop-blur-xs flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>LIVE</span>
           </div>
