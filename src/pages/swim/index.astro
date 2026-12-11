@@ -181,7 +181,7 @@ const swimSchema = [
       const statusColor = status === 'safe' ? 'bg-emerald-500' : status === 'caution' ? 'bg-amber-500' : 'bg-rose-500';
 
       return `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
           <span class="w-2 h-2 rounded-full ${statusColor}"></span>
           <a href="/swim/${id}" class="hover:text-sky-500">${name}</a>
           <button type="button" class="unpin-chip-btn ml-1 text-slate-400 hover:text-rose-500 font-bold" data-id="${id}" title="Remove from main">×</button>

@@ -82,7 +82,7 @@ const snowSchema = [
     {mountainsResult.ok && stats ? (
       <>
         <!-- Freezing Level & Snow Hero -->
-        <section class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 border border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <section class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 border border-slate-800 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-xs font-semibold">
               <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
@@ -141,7 +141,7 @@ const snowSchema = [
         </div>
 
         <!-- Live Multi-Mountain Webcam Matrix -->
-        <section class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-xs">
+        <section class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3">
           <WebcamMatrix webcams={allWebcams.slice(0, 4)} mountainName="All Mountains" />
         </section>
       </>
@@ -150,7 +150,7 @@ const snowSchema = [
     )}
 
     <!-- FAQ Accordion for SEO & GEO -->
-    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
       <div class="flex items-center gap-2">
         <span class="text-xl">💬</span>
         <h2 class="text-base font-black text-slate-900 dark:text-white tracking-tight">
@@ -246,7 +246,7 @@ const snowSchema = [
       const name = match ? match.dataset.mountainName || id : id;
 
       return `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
           <span class="w-2 h-2 rounded-full bg-sky-500"></span>
           <a href="/snow/${id}" class="hover:text-sky-500">${name}</a>
           <button type="button" class="unpin-snow-btn ml-1 text-slate-400 hover:text-rose-500 font-bold" data-id="${id}" title="Remove from main">×</button>

@@ -4,7 +4,7 @@ import { getSeaBusLiveStatus } from '../services/ferryService';
 const seabus = getSeaBusLiveStatus();
 ---
 
-<div class="p-4 rounded-2xl bg-sky-50 dark:bg-slate-900 border border-sky-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="p-4 rounded-2xl bg-sky-50 dark:bg-slate-900 border border-sky-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
   <div class="space-y-1">
     <div class="flex items-center gap-2">
       <span class="text-base">⚡</span>
@@ -12,7 +12,7 @@ const seabus = getSeaBusLiveStatus();
         TransLink SeaBus Scheduled Headway
       </span>
       <span
-        class="px-1.5 py-px rounded bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] font-semibold normal-case"
+        class="px-1.5 py-px rounded-sm bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] font-semibold normal-case"
         title="Projected from TransLink's published fixed-headway schedule, not a real-time vessel feed"
       >
         Schedule, not live

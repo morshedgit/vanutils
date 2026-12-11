@@ -23,15 +23,15 @@ const { counterflow, crossingName } = Astro.props;
     <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center justify-around gap-2 text-xs font-mono">
       {crossingName.includes('Lions Gate') && (
         <>
-          <div class="flex-1 text-center p-2 rounded bg-slate-900 border border-slate-800">
+          <div class="flex-1 text-center p-2 rounded-sm bg-slate-900 border border-slate-800">
             <span class="block text-[10px] text-slate-400">Lane 1 (West)</span>
             <span class="text-rose-400 font-bold">⬇️ SB to Van</span>
           </div>
-          <div class="flex-1 text-center p-2 rounded bg-emerald-950/60 border border-emerald-500/40">
+          <div class="flex-1 text-center p-2 rounded-sm bg-emerald-950/60 border border-emerald-500/40">
             <span class="block text-[10px] text-emerald-400 font-bold">Lane 2 (Center)</span>
             <span class="text-emerald-400 font-extrabold animate-pulse">⬆️ NB Active</span>
           </div>
-          <div class="flex-1 text-center p-2 rounded bg-emerald-950/60 border border-emerald-500/40">
+          <div class="flex-1 text-center p-2 rounded-sm bg-emerald-950/60 border border-emerald-500/40">
             <span class="block text-[10px] text-emerald-400 font-bold">Lane 3 (East)</span>
             <span class="text-emerald-400 font-bold">⬆️ NB to N.Shore</span>
           </div>
@@ -40,15 +40,15 @@ const { counterflow, crossingName } = Astro.props;
 
       {crossingName.includes('Massey') && (
         <>
-          <div class="flex-1 text-center p-2 rounded bg-emerald-950/60 border border-emerald-500/40">
+          <div class="flex-1 text-center p-2 rounded-sm bg-emerald-950/60 border border-emerald-500/40">
             <span class="block text-[10px] text-emerald-400 font-bold">West Tube</span>
             <span class="text-emerald-400 font-bold">⬇️ 2 Lanes SB</span>
           </div>
-          <div class="flex-1 text-center p-2 rounded bg-emerald-950/60 border border-emerald-500/40">
+          <div class="flex-1 text-center p-2 rounded-sm bg-emerald-950/60 border border-emerald-500/40">
             <span class="block text-[10px] text-emerald-400 font-bold">East Tube (Counter)</span>
             <span class="text-emerald-400 font-extrabold animate-pulse">⬇️ 1 Lane SB</span>
           </div>
-          <div class="flex-1 text-center p-2 rounded bg-slate-900 border border-slate-800">
+          <div class="flex-1 text-center p-2 rounded-sm bg-slate-900 border border-slate-800">
             <span class="block text-[10px] text-slate-400">East Tube (NB)</span>
             <span class="text-slate-300 font-bold">⬆️ 1 Lane NB</span>
           </div>

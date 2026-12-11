@@ -40,7 +40,7 @@ const initialIframeUrl = `https://embed.windy.com/embed2.html?lat=${lat}&lon=${l
     </div>
 
     <!-- Quick Layer Switcher Buttons -->
-    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none" id="radar-layer-buttons">
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="radar-layer-buttons">
       {layers.map((layer) => (
         <button
           type="button"
@@ -50,7 +50,7 @@ const initialIframeUrl = `https://embed.windy.com/embed2.html?lat=${lat}&lon=${l
           data-zoom={zoom}
           class={`radar-layer-btn px-2.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
             layer.id === defaultOverlay
-              ? 'bg-sky-600 text-white shadow-xs'
+              ? 'bg-sky-600 text-white'
               : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
           }`}
         >
@@ -72,7 +72,7 @@ const initialIframeUrl = `https://embed.windy.com/embed2.html?lat=${lat}&lon=${l
     ></iframe>
 
     <!-- Bottom Attribution Overlay -->
-    <div class="absolute bottom-2 right-2 z-10 pointer-events-none bg-slate-950/80 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] text-slate-400 border border-slate-800/60">
+    <div class="absolute bottom-2 right-2 z-10 pointer-events-none bg-slate-950/80 backdrop-blur-xs px-2 py-0.5 rounded-sm text-[10px] text-slate-400 border border-slate-800/60">
       Doppler Radar: ECCC Aldergrove • High-Res GEM/HRDPS Model
     </div>
   </div>
@@ -86,11 +86,11 @@ const initialIframeUrl = `https://embed.windy.com/embed2.html?lat=${lat}&lon=${l
   layerBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       layerBtns.forEach((b) => {
-        b.classList.remove('bg-sky-600', 'text-white', 'shadow-xs');
+        b.classList.remove('bg-sky-600', 'text-white');
         b.classList.add('bg-slate-800/80', 'text-slate-300');
       });
 
-      btn.classList.add('bg-sky-600', 'text-white', 'shadow-xs');
+      btn.classList.add('bg-sky-600', 'text-white');
       btn.classList.remove('bg-slate-800/80', 'text-slate-300');
 
       const overlay = btn.dataset.overlay || 'radar';

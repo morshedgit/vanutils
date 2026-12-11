@@ -126,7 +126,7 @@ const ferriesSchema = [
     )}
 
     <!-- FAQ Accordion for SEO & GEO -->
-    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
       <div class="flex items-center gap-2">
         <span class="text-xl">💬</span>
         <h2 class="text-base font-black text-slate-900 dark:text-white tracking-tight">
@@ -222,7 +222,7 @@ const ferriesSchema = [
       const name = match ? (match.dataset.routeName || id).replace(/ \(.*\)/, '') : id;
 
       return `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
           <span class="w-2 h-2 rounded-full bg-sky-500"></span>
           <a href="/ferries/${id}" class="hover:text-sky-500 truncate max-w-[180px]">${name}</a>
           <button type="button" class="unpin-ferry-btn ml-1 text-slate-400 hover:text-rose-500 font-bold" data-id="${id}" title="Remove from main">×</button>

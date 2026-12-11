@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 
 // In-memory edge rate limiting map (IP -> Array of submission timestamps)
 const rateLimitMap = new Map<string, number[]>();
@@ -56,9 +57,9 @@ function checkRateLimit(clientIp: string): boolean {
   return true;
 }
 
-export const POST: APIRoute = async ({ request, clientAddress, locals }) => {
+export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
-    const runtimeEnv = (locals as any)?.runtime?.env || {};
+    const runtimeEnv = env as Record<string, any>;
     const getEnv = (key: string) => runtimeEnv[key] || process.env[key];
     // 1. Identify Client IP
     const clientIp =

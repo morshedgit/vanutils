@@ -79,7 +79,7 @@ const facilitySchema = [
     <!-- Facility Hero Header -->
     {facility && (
     <>
-    <section class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 border border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <section class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 border border-slate-800 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 flex-wrap">
           <span class={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${catMeta.badgeBg}`}>
@@ -115,7 +115,7 @@ const facilitySchema = [
     </section>
 
     <!-- Live Session & Drop-in Mode Box -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+    <section class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <span>🕒</span>
@@ -156,7 +156,7 @@ const facilitySchema = [
     </section>
 
     <!-- Detailed Facility Specs -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+    <section class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
       <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
         <span>⚙️</span>
         <span>Amenity & Facility Specifications</span>
@@ -215,7 +215,7 @@ const facilitySchema = [
         href={facilityMeta.officialScheduleUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs shadow-sm transition-colors flex items-center gap-1.5"
+        class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5"
       >
         <span>View Full Vancouver Park Board Schedule</span>
         <span>↗</span>

@@ -10,7 +10,7 @@ const { team } = Astro.props;
 ---
 
 <div
-  class="group relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 dark:hover:border-sky-500/50 p-5 sm:p-6 transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between space-y-4"
+  class="group relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 dark:hover:border-sky-500/50 p-5 sm:p-6 transition-all duration-200 hover:shadow-md flex flex-col justify-between space-y-4"
   data-league={team.league}
   data-team-id={team.id}
 >
@@ -18,13 +18,13 @@ const { team } = Astro.props;
   <div class="space-y-3">
     <div class="flex items-start justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="text-3xl sm:text-4xl shrink-0 drop-shadow-xs">{team.emoji}</span>
+        <span class="text-3xl sm:text-4xl shrink-0">{team.emoji}</span>
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight group-hover:text-sky-500 transition-colors">
               {team.name}
             </h3>
-            <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <span class="px-2 py-0.5 rounded-sm text-[10px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
               {team.league}
             </span>
           </div>
@@ -53,7 +53,7 @@ const { team } = Astro.props;
         <div class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
           <span>Record &amp; Points</span>
           {!team.standingsLive && (
-            <span class="px-1 py-px rounded bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] normal-case font-semibold" title="Live league feed unavailable this request — showing last known standings">
+            <span class="px-1 py-px rounded-sm bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] normal-case font-semibold" title="Live league feed unavailable this request — showing last known standings">
               not live
             </span>
           )}
@@ -83,7 +83,7 @@ const { team } = Astro.props;
           <span class="font-black uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1 text-[11px]">
             <span>⚡ Next Matchup</span>
             {team.nextGame.rivalryMatchup && (
-              <span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[9px] font-bold">RIVALRY</span>
+              <span class="px-1.5 py-0.2 rounded-sm bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[9px] font-bold">RIVALRY</span>
             )}
           </span>
           <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400">{team.nextGame.startTimePST}</span>

@@ -10,7 +10,7 @@ const { beach, distanceKm } = Astro.props;
 ---
 
 <div
-  class="beach-card relative flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/60 hover:shadow-xs transition-all duration-150"
+  class="beach-card relative flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/60 transition-all duration-150"
   data-beach-id={beach.id}
   data-beach-name={beach.name}
   data-beach-municipality={beach.municipality}
@@ -25,7 +25,7 @@ const { beach, distanceKm } = Astro.props;
   data-beach-lng={beach.longitude}
 >
   <!-- Left Side: Beach Name, Municipality & Distance (Clickable) -->
-  <a href={`/swim/${beach.id}`} class="flex-1 pr-3 focus:outline-none min-w-0">
+  <a href={`/swim/${beach.id}`} class="flex-1 pr-3 focus:outline-hidden min-w-0">
     <div class="flex items-center gap-1.5 mb-0.5">
       <span class="text-xs font-bold text-slate-900 dark:text-white hover:text-sky-500 transition-colors truncate">
         {beach.name.replace(/ \(.*\)/, '')}
@@ -50,7 +50,7 @@ const { beach, distanceKm } = Astro.props;
 
   <!-- Right Side: Status Indicator + Star Toggle -->
   <div class="flex items-center gap-2.5 shrink-0">
-    <a href={`/swim/${beach.id}`} class="focus:outline-none">
+    <a href={`/swim/${beach.id}`} class="focus:outline-hidden">
       {beach.currentStatus === 'safe' && (
         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Safe

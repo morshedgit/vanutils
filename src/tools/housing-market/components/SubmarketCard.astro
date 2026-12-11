@@ -12,7 +12,7 @@ const slug = submarket.id.replace(/_/g, '-');
 ---
 
 <div
-  class="submarket-card block p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-sky-500 transition-all flex flex-col justify-between"
+  class="submarket-card block p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition-all flex flex-col justify-between"
   data-submarket-id={submarket.id}
   data-region={submarket.region}
   data-condition={submarket.marketCondition}
@@ -57,7 +57,7 @@ const slug = submarket.id.replace(/_/g, '-');
             <span class="font-black text-slate-900 dark:text-white">
               {formatCurrency(b.benchmarkPrice)}
             </span>
-            <span class={`text-[11px] font-bold px-1.5 py-0.2 rounded ${b.change1MonthPercent >= 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}`}>
+            <span class={`text-[11px] font-bold px-1.5 py-0.2 rounded-sm ${b.change1MonthPercent >= 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}`}>
               {formatPercent(b.change1MonthPercent)} MoM
             </span>
           </div>

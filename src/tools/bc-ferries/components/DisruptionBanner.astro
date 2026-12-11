@@ -6,7 +6,7 @@ const weatherResult = await getMarineWeather();
 const weatherMeta = weatherResult.ok ? getWeatherRiskMeta(weatherResult.data.advisoryLevel) : null;
 ---
 
-<div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 border border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 border border-slate-800 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
   <div class="space-y-1">
     <div class="flex items-center gap-2">
       {weatherResult.ok && weatherMeta ? (
