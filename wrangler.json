@@ -12,7 +12,8 @@
   "send_email": [
     {
       "name": "EMAIL"
-    }
+    },
+    { "name": "OS_EMAIL" }
   ],
   "worker_loaders": [{ "binding": "OS_LOADER" }],
   "d1_databases": [{ "binding": "OS_DB", "database_name": "crm-vanheartbeat-com-db" }],
