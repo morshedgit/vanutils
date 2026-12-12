@@ -63,10 +63,23 @@ export function shadowedClasses(entrySource, classes) {
   return out;
 }
 
+// Whether a Wrangler route (a pattern string, or { pattern, custom_domain }
+// or { pattern, zone_name }) serves `host`: a custom domain names it exactly;
+// a route's host part matches it, with * as a wildcard. The path is not
+// looked at.
+export function routeCovers(route, host) {
+  const p = typeof route === "string" ? route : route?.pattern;
+  if (typeof p !== "string") return false;
+  const h = p.toLowerCase().replace(/^https?:\/\//, "").split("/")[0].split(":")[0].replace(/\.$/, "");
+  if (typeof route === "object" && route.custom_domain === true) return h === host;
+  return new RegExp(`^${h.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`).test(host);
+}
+
 // o: { config (output wrangler.json, parsed), required (the installed
 // package's config/required.json), clientDir (the uploaded assets folder),
-// entrySource (the site's Worker entry source, optional), local (true only
-// under astro dev and preview) }.
+// entrySource (the site's Worker entry source, optional), siteHost (the host
+// of Astro's `site`, optional), local (true only under astro dev and
+// preview) }.
 export function checkOutput(o) {
   const { config, required } = o;
   const problems = [];
@@ -99,6 +112,10 @@ export function checkOutput(o) {
     if (!has(config.workflows, (x) => x.binding === w.binding && x.class_name === w.class_name && (!want || x.name === want))) problems.push(`workflows lacks ${w.binding} (${w.class_name}${want ? `, ${want}` : ""}). ${sync}`);
   }
   for (const l of required.ratelimits) if (!has(config.ratelimits, (x) => x.name === l.name)) problems.push(`ratelimits lacks ${l.name}. ${sync}`);
+  // Issue #156: without the email binding the kernel has no email channel
+  // and refuses every approved email with a plain reason; a warning, not a
+  // problem, so a site may leave email out.
+  for (const b of required.send_email ?? []) if (!has(config.send_email, (x) => x.name === b.name)) warnings.push(`send_email lacks ${b.name}, so opensignoff has no email channel and approved emails are not sent. To turn email on, enable Email Routing and verify an address in the Cloudflare account, then run the sync command of the installed version with --email (npx github:morshedgit/opensignoff#v<version> sync --email).`);
   if (!(config.triggers?.crons ?? []).includes(KERNEL_CRON)) problems.push(`triggers.crons lacks "${KERNEL_CRON}", the kernel's cron.`);
   if ((config.compatibility_date ?? "") < required.compatibility_date) problems.push(`compatibility_date is ${config.compatibility_date ?? "not set"}; opensignoff needs ${required.compatibility_date} or later.`);
   if (config.assets?.run_worker_first !== true) problems.push("assets.run_worker_first must be exactly true, or the site's pages and scripts are served on the admin host (docs/embed.md section 6).");
@@ -125,6 +142,19 @@ export function checkOutput(o) {
   if (!o.local) {
     const w = recordedNameWarning(config, required);
     if (w) warnings.push(w);
+  }
+  // Issue #152: routes that leave out the public host. Once routes hold a
+  // custom domain, a deploy removes every custom domain of the Worker that is
+  // not in them, a dashboard-set one included, and the public site stops
+  // resolving. Routes with no custom domain (none at all, or zone routes
+  // only) leave the dashboard's custom domains alone, so they pass.
+  if (!o.local) {
+    const routes = [...(Array.isArray(config.routes) ? config.routes : []), ...(config.route ? [config.route] : [])];
+    const usable = (h) => typeof h === "string" && HOST.test(h) && h.includes(".") && !isLocal(h) && h !== "127.0.0.1";
+    const want = usable(publicHost) ? publicHost : usable(o.siteHost) ? o.siteHost : null;
+    if (routes.some((r) => r && typeof r === "object" && r.custom_domain === true) && want &&!routes.some((r) => routeCovers(r, want))) {
+      problems.push(`routes leave out the public host ${want} (${usable(publicHost) ? "OS_PUBLIC_ORIGIN" : "Astro site"}). Once routes hold a custom domain, a deploy removes every custom domain of the Worker that is not in them, so the public site would stop resolving. Add this entry to "routes" in the Wrangler config: { "pattern": "${want}", "custom_domain": true }`);
+    }
   }
   if (typeof app === "string" && publicHost === app) problems.push("OS_APP_HOST and the host of OS_PUBLIC_ORIGIN must differ: the admin app needs its own origin (docs/embed.md section 5.3).");
   if (!o.local) {
